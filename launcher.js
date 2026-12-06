@@ -9,7 +9,7 @@
  */
 (() => {
   // Google's page reports no progress, so the bar estimates it: fast at first, slowing towards 95%, until EDI
-  // replaces this page (about 60% after 2 s, 90% after 6 s).
+  // replaces this page (about 50% after 2 s, 85% after 6 s).
   const OPEN_TIME_MS = 2500;
   const OPEN_MAX_PERCENT = 95;
   const KEY = { lang: 'edi.lang', theme: 'edi.theme', toApp: 'edi.toApp', signedIn: 'edi.signedIn' };
@@ -151,7 +151,7 @@
     const url = new URL(appAddress);
     (store.get(KEY.toApp) || '').split(',').filter(name => name in prefs)
       .forEach(name => url.searchParams.set(name, prefs[name]));
-    store.set(KEY.toApp, '');
+    if (navigator.onLine) store.set(KEY.toApp, ''); // offline EDI does not open: they go with the next try
     return url.href;
   }
 

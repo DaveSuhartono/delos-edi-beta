@@ -4,12 +4,14 @@
  * launcher, so only this launcher's own caches (edi-beta-…) are ever removed.
  * Change CACHE when these files change, so the phone drops the old copy.
  */
-const CACHE = 'edi-beta-v7'; // v7: the team launcher's option 3A design with a DEV badge
-const FILES = ['./', 'index.html', 'launcher.css', 'beta.css', 'launcher.js', 'manifest.webmanifest', 'edi-app-icon.png',
-  'edi-app-icon-512.png'];
+const CACHE = 'edi-beta-v8'; // v8: fresh files at install, the launcher's offline choice kept, name uji DEV
+const FILES = ['./', 'index.html', 'launcher.css', 'beta.css', 'launcher.js', 'manifest.webmanifest',
+  'edi-app-icon.png', 'edi-app-icon-512.png'];
 
+// From the network, not the browser's HTTP cache (GitHub Pages lets it keep files 10 minutes after an upload).
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE)
+    .then(cache => cache.addAll(FILES.map(file => new Request(file, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', event => {

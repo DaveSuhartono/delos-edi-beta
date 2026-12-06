@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "EDI Beta (uji Stage 2)",
+  "name": "EDI Beta (uji DEV)",
   "short_name": "EDI Beta",
-  "description": "Versi uji EDI untuk Stage 2, hanya untuk David.",
+  "description": "Versi uji EDI (DEV), hanya untuk David.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
